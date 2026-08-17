@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagle Dynamics | Industrial Welding & Fabrication | Pasadena & Houston, TX</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#08090C',
+                            surface: '#0F1117',
+                            card: '#141720',
+                            border: '#232733',
+                            line: '#1E222E',
+                            accent: '#FF5500', // Controlled, striking industrial orange
+                            accentHover: '#E04B00',
+                            light: '#F4F3EE', // Warm architectural white
+                            muted: '#94A3B8',
+                            steel: '#475569'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    letterSpacing: {
+                        tighter: '-0.06em',
+                        tightest: '-0.08em',
+                        widest: '0.25em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Fine Grid Border System */
+        .grid-line-r {
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .grid-line-b {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .grid-line-t {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .grid-line-l {
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Subtle Noise Overlay */
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* Kinetic Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Architectural Hover Image Reveal Transition */
+        .cap-row {
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+        .cap-row:hover {
+            background-color: rgba(255, 85, 0, 0.04);
+        }
+
+        /* Typography Reveal Animations */
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-text-reveal {
+            animation: textReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232733;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5500;
+        }
+
+        /* Custom Cursor Dot effect */
+        .cursor-crosshair-bg {
+            background-size: 20px 20px;
+            background-image: 
+                radial-gradient(circle, rgba(255, 85, 0, 0.15) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden selection:bg-brand-accent selection:text-white bg-noise">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo Mark -->
+            <a href="#" class="flex items-center gap-4 group">
+                <div class="w-10 h-10 border border-brand-accent/50 group-hover:border-brand-accent flex items-center justify-center transition-all bg-brand-surface">
+                    <svg viewBox="0 0 100 100" class="w-6 h-6 text-brand-accent transition-transform group-hover:scale-110" fill="currentColor">
+                        <path d="M47.2 78.5 L36.5 69.8 L24.8 63.8 L5.2 46.5 L28.2 54.2 L38.1 59.5 L35.2 53.1 L45.8 38.6 C43.2 38.9 40.5 37.8 39.2 35.8 C37.8 33.8 38.1 31.2 39.8 29.5 L35.5 28.2 C38.5 25.1 43.1 24.8 46.5 27.5 C48.1 28.8 49.2 30.7 49.5 32.8 L60.2 28.1 L94.8 23.2 L60.1 56.5 L72.8 53.2 L47.2 78.5 Z" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-light text-xl tracking-wider text-brand-light uppercase leading-none">
+                        EAGLE <span class="text-brand-accent font-normal">DYNAMICS</span>
+                    </span>
+                    <span class="font-mono text-[9px] text-brand-muted tracking-widest uppercase mt-1">
+                        01 / ARCHITECTURAL INDUSTRIAL FABRICATION
+                    </span>
+                </div>
+            </a>
+
+            <!-- Editorial Nav Links -->
+            <nav class="hidden lg:flex items-center space-x-10 font-mono text-xs uppercase tracking-widest text-brand-muted">
+                <a href="#about" class="hover:text-brand-accent transition-colors flex items-center gap-2" data-i18n="nav_about">
+                    <span class="text-brand-accent">01.</span> About
+                </a>
+                <a href="#capabilities" class="hover:text-brand-accent transition-colors flex items-center gap-2" data-i18n="nav_capabilities">
+                    <span class="text-brand-accent">02.</span> Capabilities
+                </a>
+                <a href="#showcase" class="hover:text-brand-accent transition-colors flex items-center gap-2" data-i18n="nav_projects">
+                    <span class="text-brand-accent">03.</span> Showcase
+                </a>
+                <a href="#dispatch" class="hover:text-brand-accent transition-colors flex items-center gap-2" data-i18n="nav_area">
+                    <span class="text-brand-accent">04.</span> Service Area
+                </a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors flex items-center gap-2" data-i18n="nav_contact">
+                    <span class="text-brand-accent">05.</span> Contact
+                </a>
+            </nav>
+
+            <!-- Actions & Language Switcher -->
+            <div class="hidden sm:flex items-center space-x-6 font-mono text-xs">
+                
+                <!-- Language Selector -->
+                <button onclick="toggleLanguage()" id="langBtn" class="border border-brand-border px-3 py-1.5 hover:border-brand-accent text-brand-muted hover:text-white transition-all uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-brand-accent"></i>
+                    <span id="langLabel">EN / ES</span>
+                </button>
+
+                <!-- Phone Contact -->
+                <a href="tel:7139551025" class="text-brand-light hover:text-brand-accent transition-colors flex items-center gap-2 border-l border-brand-border pl-6">
+                    <span class="text-brand-accent font-bold">•</span>
+                    <span>713-955-1025</span>
+                </a>
+
+                <!-- Request Quote CTA -->
+                <button onclick="openQuoteModal()" class="bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 uppercase font-mono tracking-wider transition-all flex items-center gap-2">
+                    <span data-i18n="nav_quote_cta">INQUIRE</span>
+                    <i class="fa-solid fa-arrow-right-long text-xs"></i>
+                </button>
+
+            </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <div class="flex items-center gap-4 lg:hidden">
+                <button onclick="toggleLanguage()" class="border border-brand-border px-2.5 py-1 text-xs font-mono text-brand-muted">
+                    <span id="mobileLangLabel">EN</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="text-brand-light p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-brand-surface border-b border-brand-border px-6 py-8 font-mono text-sm tracking-wider uppercase transition-all">
+            <div class="flex flex-col space-y-5">
+                <a href="#about" onclick="toggleMobileMenu()" class="text-brand-muted hover:text-brand-accent" data-i18n="nav_about">01. About Us</a>
+                <a href="#capabilities" onclick="toggleMobileMenu()" class="text-brand-muted hover:text-brand-accent" data-i18n="nav_capabilities">02. Capabilities</a>
+                <a href="#showcase" onclick="toggleMobileMenu()" class="text-brand-muted hover:text-brand-accent" data-i18n="nav_projects">03. Project Showcase</a>
+                <a href="#dispatch" onclick="toggleMobileMenu()" class="text-brand-muted hover:text-brand-accent" data-i18n="nav_area">04. Coverage Area</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-brand-muted hover:text-brand-accent" data-i18n="nav_contact">05. Contact</a>
+                <div class="pt-6 border-t border-brand-border flex flex-col space-y-4">
+                    <a href="tel:7139551025" class="text-brand-accent font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> 713-955-1025
+                    </a>
+                    <button onclick="toggleMobileMenu(); openQuoteModal();" class="bg-brand-accent text-white py-3 uppercase tracking-widest text-xs font-bold text-center">
+                        <span data-i18n="nav_quote_cta">Request Quote</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 01 HERO SECTION -->
+    <section class="relative min-h-screen pt-28 pb-16 flex flex-col justify-between border-b border-white/10 cursor-crosshair-bg overflow-hidden">
+        
+        <!-- Live HTML5 Arc Spark Canvas Layer -->
+        <canvas id="sparkCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-70"></canvas>
+
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 w-full relative z-10 my-auto">
+            
+            <!-- Metadata & Location Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 font-mono text-xs text-brand-muted border-b border-white/10 pb-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-ping"></span>
+                    <span class="text-brand-light uppercase tracking-widest" data-i18n="hero_meta_loc">GREATER HOUSTON / PASADENA, TX</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-8 text-[11px] uppercase tracking-widest">
+                    <span>SPECIFICATION: AWS D1.1 / ASME CODE</span>
+                    <span>TOLERANCE: ±0.005 IN</span>
+                    <span class="text-brand-accent font-bold">ACTIVE DISPATCH</span>
+                </div>
+            </div>
+
+            <!-- Massive Editorial Display Typography -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                
+                <div class="lg:col-span-8 space-y-2">
+                    
+                    <h2 class="font-mono text-xs sm:text-sm text-brand-accent tracking-widest uppercase mb-4" data-i18n="hero_kicker">
+                        [ INDUSTRIAL & MANUFACTURING FABRICATION ]
+                    </h2>
+
+                    <!-- Ultra Large Display Text -->
+                    <h1 class="font-display font-extralight text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tightest leading-[0.88] uppercase text-brand-light">
+                        EAGLE <br/>
+                        <span class="font-normal text-white">DYNAMICS</span>
+                    </h1>
+
+                    <div class="pt-4 sm:pt-6">
+                        <span class="font-display font-light text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase text-brand-muted block leading-[1.05]">
+                            WELDING & <span class="text-brand-accent underline decoration-brand-accent/40 underline-offset-8">FABRICATION</span>
+                        </span>
+                        <span class="font-display font-extralight text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase text-brand-light block leading-[1.05] mt-1">
+                            DONE RIGHT.
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Right Column Architectural Graphic Frame -->
+                <div class="lg:col-span-4 flex flex-col justify-end space-y-6">
+                    
+                    <div class="relative border border-white/10 bg-brand-surface p-2">
+                        <div class="relative h-64 sm:h-80 overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Heavy Industrial Fabrication Arc Welding" 
+                                 onerror="this.src='https://placehold.co/800x600/0f1117/ff5500?text=Eagle+Dynamics+Welding'"
+                                 class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+                            
+                            <!-- Overlapping Blueprint Grid Crosshair -->
+                            <div class="absolute inset-0 bg-brand-dark/30 pointer-events-none border border-brand-accent/30 m-3"></div>
+                            
+                            <div class="absolute bottom-3 left-3 right-3 bg-brand-dark/90 backdrop-blur border border-white/10 p-3 font-mono text-[10px] text-brand-muted flex justify-between items-center">
+                                <span>HEAVY STRUCTURAL & PIPING</span>
+                                <span class="text-brand-accent font-bold">24/7 ON-SITE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concise Statement -->
+                    <p class="text-brand-muted text-sm leading-relaxed font-sans max-w-md" data-i18n="hero_desc">
+                        Elevating Greater Houston and Southeast Texas with custom welding and fabrication solutions, engineered by a dedicated team with decades of Gulf Coast industrial experience.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex items-center gap-4 pt-2">
+                        <button onclick="openQuoteModal()" class="bg-brand-accent hover:bg-brand-accentHover text-white font-mono text-xs uppercase tracking-widest px-8 py-4 transition-all flex items-center gap-3">
+                            <span data-i18n="hero_cta_quote">REQUEST A QUOTE</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <a href="tel:7139551025" class="border border-brand-border hover:border-brand-accent text-brand-light font-mono text-xs uppercase tracking-widest px-6 py-4 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-brand-accent"></i>
+                            <span>713-955-1025</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Horizontal Specs Strip -->
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 w-full mt-12 pt-6 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
+            <div class="border-l border-brand-accent pl-4">
+                <span class="text-brand-muted text-[10px] uppercase block" data-i18n="hero_stat_1_sub">FIELD EXPERIENCE</span>
+                <span class="font-display text-2xl text-brand-light font-light">25+ YEARS</span>
+            </div>
+            <div class="border-l border-brand-accent pl-4">
+                <span class="text-brand-muted text-[10px] uppercase block" data-i18n="hero_stat_2_sub">STANDARDS</span>
+                <span class="font-display text-2xl text-brand-light font-light">AWS / ASME</span>
+            </div>
+            <div class="border-l border-brand-accent pl-4">
+                <span class="text-brand-muted text-[10px] uppercase block" data-i18n="hero_stat_3_sub">MOBILE FIELD RIGS</span>
+                <span class="font-display text-2xl text-brand-light font-light">24/7 DISPATCH</span>
+            </div>
+            <div class="border-l border-brand-accent pl-4">
+                <span class="text-brand-muted text-[10px] uppercase block" data-i18n="hero_stat_4_sub">QUALITY ASSURANCE</span>
+                <span class="font-display text-2xl text-brand-light font-light">100% NDT PASS</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- KINETIC MARQUEE BANNER -->
+    <div class="border-b border-white/10 bg-brand-surface py-4 overflow-hidden font-mono text-xs tracking-widest uppercase text-brand-muted">
+        <div class="animate-marquee whitespace-nowrap">
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> CUSTOM WELDING & FABRICATION</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> HIGH PRESSURE PIPING (ASME)</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> STRUCTURAL STEEL ERECTION (AWS D1.1)</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> PASADENA & HOUSTON TEXAS</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> MOBILE RIG DISPATCH 24/7</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> REFINERY & PLANT MAINTENANCE</span>
+            <!-- Repeated for seamless loop -->
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> CUSTOM WELDING & FABRICATION</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> HIGH PRESSURE PIPING (ASME)</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> STRUCTURAL STEEL ERECTION (AWS D1.1)</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> PASADENA & HOUSTON TEXAS</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> MOBILE RIG DISPATCH 24/7</span>
+            <span class="mx-8 flex items-center gap-3"><span class="text-brand-accent">///</span> REFINERY & PLANT MAINTENANCE</span>
+        </div>
+    </div>
+
+    <!-- 02 INTRODUCTION / STATEMENT -->
+    <section id="about" class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Section Number Header -->
+                <div class="lg:col-span-3 font-mono text-xs text-brand-muted uppercase tracking-widest space-y-4">
+                    <div class="text-brand-accent font-bold text-lg">01 / OVERVIEW</div>
+                    <div class="border-t border-white/10 pt-4" data-i18n="intro_subtitle">OUR PHILOSOPHY</div>
+                </div>
+
+                <!-- Giant Statement Typography -->
+                <div class="lg:col-span-9 space-y-8">
+                    
+                    <h2 class="font-display font-light text-4xl sm:text-6xl lg:text-7xl tracking-tighter uppercase text-brand-light leading-[0.95]" data-i18n="intro_headline">
+                        BUILT FOR <br/>
+                        THE WORK THAT <br/>
+                        <span class="text-brand-accent">MATTERS.</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10">
+                        <p class="text-brand-muted text-base leading-relaxed font-sans" data-i18n="intro_p1">
+                            Eagle Dynamics is a Pasadena-based industrial welding and metal fabrication contractor serving Greater Houston and Southeast Texas. We specialize in code piping, structural heavy steel framing, custom equipment skids, and emergency field turnaround maintenance.
+                        </p>
+                        <p class="text-brand-muted text-base leading-relaxed font-sans" data-i18n="intro_p2">
+                            Our team pairs architectural precision with raw industrial capacity. Every project—from intricate shop assemblies to complex refinery pipe installations—is executed with rigorous AWS and ASME standard compliance and total quality control.
+                        </p>
+                    </div>
+
+                    <!-- Architectural Highlights Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 font-mono text-xs border-t border-white/10">
+                        <div class="p-6 bg-brand-surface border border-white/10">
+                            <span class="text-brand-accent text-lg block font-bold mb-2">01</span>
+                            <span class="text-brand-light uppercase block font-bold" data-i18n="intro_spec_1_t">NON-DESTRUCTIVE TESTING</span>
+                            <span class="text-brand-muted text-[11px] mt-1 block leading-normal" data-i18n="intro_spec_1_d">X-ray & NDT inspection-ready welds engineered for extreme operating pressure.</span>
+                        </div>
+                        <div class="p-6 bg-brand-surface border border-white/10">
+                            <span class="text-brand-accent text-lg block font-bold mb-2">02</span>
+                            <span class="text-brand-light uppercase block font-bold" data-i18n="intro_spec_2_t">TURNOVER INTEGRITY</span>
+                            <span class="text-brand-muted text-[11px] mt-1 block leading-normal" data-i18n="intro_spec_2_d">Complete documentation, material test reports (MTRs), and code traceability.</span>
+                        </div>
+                        <div class="p-6 bg-brand-surface border border-white/10">
+                            <span class="text-brand-accent text-lg block font-bold mb-2">03</span>
+                            <span class="text-brand-light uppercase block font-bold" data-i18n="intro_spec_3_t">BILINGUAL OPERATIONS</span>
+                            <span class="text-brand-muted text-[11px] mt-1 block leading-normal" data-i18n="intro_spec_3_d">Direct communication in English & Spanish across site managers and field crews.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 03 CAPABILITIES / EDITORIAL ACCORDION & ROWS -->
+    <section id="capabilities" class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 border-b border-white/10 pb-8">
+                <div>
+                    <span class="font-mono text-xs text-brand-accent uppercase tracking-widest block mb-2">02 / SERVICES</span>
+                    <h2 class="font-display font-light text-4xl sm:text-6xl tracking-tight uppercase text-brand-light" data-i18n="cap_title">
+                        CORE <span class="text-brand-accent">CAPABILITIES</span>
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-brand-muted max-w-md uppercase leading-relaxed" data-i18n="cap_subtitle">
+                    Select a capability below to explore technical specifications, materials handled, and application scopes.
+                </p>
+            </div>
+
+            <!-- Editorial Interactive Rows -->
+            <div class="space-y-0 border-t border-white/10">
+                
+                <!-- Row 1: Custom Welding -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-1')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">01</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_1_title">
+                            CUSTOM WELDING
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_1_desc">
+                            GTAW (TIG), GMAW (MIG), SMAW (Stick), and FCAW (Flux-Cored) code welding for carbon, stainless, aluminum, & chromoly alloys.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-1"></i>
+                        </div>
+                    </div>
+                    <!-- Collapsible Drawer -->
+                    <div id="cap-1" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">PROCESSES</span>
+                            <p>TIG / MIG / Stick / Flux-Core</p>
+                            <p class="text-[11px] text-brand-steel mt-2">Certified to ASME Section IX & AWS D1.1</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">MATERIALS</span>
+                            <p>Carbon Steel, 304/316 Stainless, Aluminum, Chrome Moly</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">TYPICAL SCOPE</span>
+                            <p>High-pressure piping spools, vessel nozzles, manifold headers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Metal Fabrication -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-2')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">02</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_2_title">
+                            METAL FABRICATION
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_2_desc">
+                            Full-service precision plate shearing, CNC plasma cutting, tube bending, press brake forming, and custom sheet metal assemblies.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-2"></i>
+                        </div>
+                    </div>
+                    <div id="cap-2" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">MACHINING CAPABILITY</span>
+                            <p>CNC High-Definition Plasma Cutting up to 2" Plate</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">FORMING & BENDING</span>
+                            <p>Heavy duty press brake forming & tube rolling</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">ASSEMBLY</span>
+                            <p>Precision CAD drawing execution & sub-assembly build</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Structural Steel Fabrication -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-3')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">03</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_3_title">
+                            STRUCTURAL FABRICATION
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_3_desc">
+                            Heavy steel structural framing, modular equipment skids, catwalks, stair towers, handrails, and industrial platform structures.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-3"></i>
+                        </div>
+                    </div>
+                    <div id="cap-3" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">STRUCTURAL CODES</span>
+                            <p>AWS D1.1 Structural Welding Standard Certified</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">COMPONENTS</span>
+                            <p>Beams, columns, trusses, platforms & access walkways</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">FINISHING</span>
+                            <p>Galvanizing, industrial epoxy coatings, marine paint</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4: Industrial Plant Maintenance -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-4')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">04</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_4_title">
+                            INDUSTRIAL SOLUTIONS
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_4_desc">
+                            Turnkey plant turnaround support, hopper repairs, storage tank repairs, ductwork modification, and machinery retrofits.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-4"></i>
+                        </div>
+                    </div>
+                    <div id="cap-4" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">TURNAROUND SUPPORT</span>
+                            <p>Rapid field mobilization during planned shutdowns</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">CONTAINMENT & TANKS</span>
+                            <p>API 653 tank repairs, shell patches, nozzle additions</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">SAFETY</span>
+                            <p>OSHA compliant site protocols & certified riggers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 5: Manufacturing Support -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-5')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">05</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_5_title">
+                            MANUFACTURING SUPPORT
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_5_desc">
+                            Batch production components, prototype metal fabrication, production jig fixtures, and custom OEM manufacturing runs.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-5"></i>
+                        </div>
+                    </div>
+                    <div id="cap-5" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">PRODUCTION RUNS</span>
+                            <p>Small-batch to high-volume OEM component fabrication</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">TOOLING & JIGS</span>
+                            <p>Custom welding positioning fixtures & production jigs</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">QA/QC INSPECTION</span>
+                            <p>Dimensional verification & CMM inspection reports</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 6: On-Site Mobile Field Services -->
+                <div class="cap-row border-b border-white/10 py-8 px-4 cursor-pointer group transition-all" onclick="toggleCapDetail('cap-6')">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-1 font-mono text-xs text-brand-accent font-bold">06</div>
+                        <div class="lg:col-span-5 font-display font-light text-3xl sm:text-4xl uppercase text-brand-light group-hover:text-brand-accent transition-colors" data-i18n="cap_6_title">
+                            MOBILE FIELD SERVICES
+                        </div>
+                        <div class="lg:col-span-5 text-brand-muted text-sm font-sans" data-i18n="cap_6_desc">
+                            Fully-equipped self-contained mobile welding rig fleet dispatched 24/7 for emergency field repairs across Southeast Texas.
+                        </div>
+                        <div class="lg:col-span-1 text-right font-mono text-xs text-brand-accent">
+                            <i class="fa-solid fa-plus transition-transform duration-300" id="icon-cap-6"></i>
+                        </div>
+                    </div>
+                    <div id="cap-6" class="hidden pt-8 pb-4 grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs text-brand-muted border-t border-white/5 mt-6">
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">RIG EQUIPMENT</span>
+                            <p>Self-powered diesel generators, multi-process welders</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">DISPATCH SPEED</span>
+                            <p>24/7 Emergency response within 100-mile Houston radius</p>
+                        </div>
+                        <div class="bg-brand-surface p-4 border border-white/5">
+                            <span class="text-brand-light uppercase block font-bold mb-2">SAFETY CREDENTIALS</span>
+                            <p>TWIC certified, DISA tested, OSHA 30 certified rig crews</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 04 SHOWCASE / EDITORIAL PROJECT GALLERY -->
+    <section id="showcase" class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <span class="font-mono text-xs text-brand-accent uppercase tracking-widest block mb-2">03 / SHOWCASE</span>
+                    <h2 class="font-display font-light text-4xl sm:text-6xl tracking-tight uppercase text-brand-light" data-i18n="proj_title">
+                        FEATURED <span class="text-brand-accent">PROJECTS</span>
+                    </h2>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <button onclick="filterGallery('all')" class="proj-filter active border border-brand-accent bg-brand-accent text-white px-4 py-2 uppercase transition-all">ALL</button>
+                    <button onclick="filterGallery('piping')" class="proj-filter border border-white/10 text-brand-muted hover:border-brand-accent px-4 py-2 uppercase transition-all">PIPING</button>
+                    <button onclick="filterGallery('structural')" class="proj-filter border border-white/10 text-brand-muted hover:border-brand-accent px-4 py-2 uppercase transition-all">STRUCTURAL</button>
+                    <button onclick="filterGallery('skids')" class="proj-filter border border-white/10 text-brand-muted hover:border-brand-accent px-4 py-2 uppercase transition-all">CUSTOM SKIDS</button>
+                </div>
+            </div>
+
+            <!-- Asymmetrical Architectural Image Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                
+                <!-- Project Card 1 (Large 8 cols) -->
+                <div class="proj-item piping md:col-span-8 group border border-white/10 bg-brand-surface p-3 transition-all">
+                    <div class="relative h-96 sm:h-[480px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Refinery High-Pressure Pipe Spooling" 
+                             onerror="this.src='https://placehold.co/1200x800/0f1117/ff5500?text=Refinery+Pipe+Spooling'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+
+                        <div class="absolute top-4 left-4 bg-brand-dark/90 backdrop-blur border border-white/10 px-3 py-1 font-mono text-[10px] text-brand-accent">
+                            SPEC: ASME B31.3 / SCH 80 STAINLESS
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 right-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                            <div>
+                                <span class="font-mono text-xs text-brand-accent block">PROJECT 01 / DEER PARK, TX</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-light text-brand-light uppercase mt-1">Refinery High-Pressure Pipe Spooling</h3>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted bg-brand-dark/80 px-3 py-1 border border-white/10">100% NDT PASSED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 (4 cols) -->
+                <div class="proj-item structural md:col-span-4 group border border-white/10 bg-brand-surface p-3 transition-all">
+                    <div class="relative h-96 sm:h-[480px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" 
+                             alt="Heavy Structural Decking" 
+                             onerror="this.src='https://placehold.co/800x1200/0f1117/ff5500?text=Structural+Steel'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+
+                        <div class="absolute top-4 left-4 bg-brand-dark/90 backdrop-blur border border-white/10 px-3 py-1 font-mono text-[10px] text-brand-accent">
+                            SPEC: AWS D1.1 HEAVY BEAM
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 right-6 space-y-2">
+                            <span class="font-mono text-xs text-brand-accent block">PROJECT 02 / PASADENA, TX</span>
+                            <h3 class="font-display text-2xl font-light text-brand-light uppercase">Heavy Structural Access Mezzanine</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 (4 cols) -->
+                <div class="proj-item skids md:col-span-4 group border border-white/10 bg-brand-surface p-3 transition-all">
+                    <div class="relative h-96 sm:h-[420px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
+                             alt="Modular Pump Skid Assembly" 
+                             onerror="this.src='https://placehold.co/800x800/0f1117/ff5500?text=Custom+Pump+Skid'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+
+                        <div class="absolute top-4 left-4 bg-brand-dark/90 backdrop-blur border border-white/10 px-3 py-1 font-mono text-[10px] text-brand-accent">
+                            SPEC: CUSTOM OEM SKID
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 right-6 space-y-2">
+                            <span class="font-mono text-xs text-brand-accent block">PROJECT 03 / BAYTOWN, TX</span>
+                            <h3 class="font-display text-2xl font-light text-brand-light uppercase">Modular Fluid Pump & Skid Unit</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 (8 cols) -->
+                <div class="proj-item piping md:col-span-8 group border border-white/10 bg-brand-surface p-3 transition-all">
+                    <div class="relative h-96 sm:h-[420px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Aluminum & Alloy Tank Headers" 
+                             onerror="this.src='https://placehold.co/1200x800/0f1117/ff5500?text=Alloy+Tank+Headers'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+
+                        <div class="absolute top-4 left-4 bg-brand-dark/90 backdrop-blur border border-white/10 px-3 py-1 font-mono text-[10px] text-brand-accent">
+                            SPEC: 316 STAINLESS ALLOY
+                        </div>
+
+                        <div class="absolute bottom-6 left-6 right-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                            <div>
+                                <span class="font-mono text-xs text-brand-accent block">PROJECT 04 / LA PORTE, TX</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-light text-brand-light uppercase mt-1">Chemical Tank Header & Manifold</h3>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted bg-brand-dark/80 px-3 py-1 border border-white/10">TESTED @ 3000 PSI</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 05 TECHNICAL SPECIFICATIONS & WHY EAGLE DYNAMICS -->
+    <section class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Architectural Graphic -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="border border-white/10 p-3 bg-brand-surface relative">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80" 
+                             alt="High Precision Welder at Work" 
+                             onerror="this.src='https://placehold.co/800x1000/0f1117/ff5500?text=Precision+Welding'"
+                             class="w-full h-96 sm:h-[500px] object-cover grayscale contrast-125 filter">
+                        
+                        <div class="absolute bottom-6 left-6 right-6 p-6 bg-brand-dark/95 border border-white/10 font-mono text-xs">
+                            <span class="text-brand-accent uppercase block font-bold" data-i18n="why_badge">MISSION CRITICAL EXECUTION</span>
+                            <p class="text-brand-light font-display text-lg mt-2 uppercase leading-snug" data-i18n="why_quote">
+                                "Precision engineering for high-stress industrial applications."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Technical Grid -->
+                <div class="lg:col-span-7 space-y-8">
+                    
+                    <div>
+                        <span class="font-mono text-xs text-brand-accent uppercase tracking-widest block mb-2">04 / WHY EAGLE DYNAMICS</span>
+                        <h2 class="font-display font-light text-4xl sm:text-6xl tracking-tight uppercase text-brand-light" data-i18n="why_title">
+                            STANDARDS OF <br/>
+                            <span class="text-brand-accent">EXCELLENCE</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-brand-muted text-base leading-relaxed font-sans" data-i18n="why_desc">
+                        When heavy industrial components are subjected to continuous wear, severe vibration, or elevated thermal cycles, compromised work is not an option. We deliver code-compliant craftsmanship with transparent documentation.
+                    </p>
+
+                    <!-- 4 Pillars Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-mono text-xs">
+                        
+                        <div class="p-6 border border-white/10 bg-brand-surface space-y-2">
+                            <div class="text-brand-accent text-lg font-bold">01 / QUALITY</div>
+                            <h4 class="text-brand-light font-display text-xl uppercase" data-i18n="pillar_1_t">CODE QUALITY</h4>
+                            <p class="text-brand-muted text-[11px] leading-relaxed font-sans" data-i18n="pillar_1_d">NDT X-ray inspection ready welds with mill test report (MTR) material certification.</p>
+                        </div>
+
+                        <div class="p-6 border border-white/10 bg-brand-surface space-y-2">
+                            <div class="text-brand-accent text-lg font-bold">02 / PRECISION</div>
+                            <h4 class="text-brand-light font-display text-xl uppercase" data-i18n="pillar_2_t">MICRON FITMENT</h4>
+                            <p class="text-brand-muted text-[11px] leading-relaxed font-sans" data-i18n="pillar_2_d">Laser alignment and tight CAD tolerances to ensure direct field installation.</p>
+                        </div>
+
+                        <div class="p-6 border border-white/10 bg-brand-surface space-y-2">
+                            <div class="text-brand-accent text-lg font-bold">03 / RELIABILITY</div>
+                            <h4 class="text-brand-light font-display text-xl uppercase" data-i18n="pillar_3_t">TURNOVER SPEED</h4>
+                            <p class="text-brand-muted text-[11px] leading-relaxed font-sans" data-i18n="pillar_3_d">Strict schedule adherence designed to minimize expensive plant turnaround downtime.</p>
+                        </div>
+
+                        <div class="p-6 border border-white/10 bg-brand-surface space-y-2">
+                            <div class="text-brand-accent text-lg font-bold">04 / SAFETY</div>
+                            <h4 class="text-brand-light font-display text-xl uppercase" data-i18n="pillar_4_t">SAFETY RECORD</h4>
+                            <p class="text-brand-muted text-[11px] leading-relaxed font-sans" data-i18n="pillar_4_d">Rigorous OSHA compliance with zero-incident field record across Gulf Coast sites.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 06 SERVICE AREA & REGIONAL DISPATCH -->
+    <section id="dispatch" class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="font-mono text-xs text-brand-accent uppercase tracking-widest block">05 / COVERAGE</span>
+                    <h2 class="font-display font-light text-4xl sm:text-6xl tracking-tight uppercase text-brand-light" data-i18n="area_title">
+                        PASADENA HQ & <br/>
+                        <span class="text-brand-accent">GULF COAST REGION</span>
+                    </h2>
+
+                    <p class="text-brand-muted text-base leading-relaxed font-sans" data-i18n="area_desc">
+                        Our facility located at 617 Crenshaw in Pasadena, TX positions us directly adjacent to the Port of Houston, Houston Ship Channel, and Deer Park refining complexes.
+                    </p>
+
+                    <!-- City Tags Grid -->
+                    <div class="flex flex-wrap gap-2 pt-4 font-mono text-xs">
+                        <span class="border border-brand-accent bg-brand-accent/10 text-brand-accent px-3 py-1.5 uppercase font-bold">★ PASADENA (FACILITY)</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">HOUSTON</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">DEER PARK</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">BAYTOWN</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">LA PORTE</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">PEARLAND</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">ALVIN</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">CLEAR LAKE</span>
+                        <span class="border border-white/10 text-brand-light px-3 py-1.5 uppercase">FREEPORT</span>
+                    </div>
+                </div>
+
+                <!-- Dispatch Status Radar HUD Card -->
+                <div class="lg:col-span-6">
+                    <div class="border border-white/10 bg-brand-surface p-8 space-y-6 font-mono text-xs">
+                        
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <span class="text-brand-light font-bold uppercase" data-i18n="dispatch_title">MOBILE RIG DISPATCH STATUS</span>
+                            <span class="text-green-400 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-ping"></span>
+                                READY FOR DISPATCH
+                            </span>
+                        </div>
+
+                        <div class="space-y-3 text-brand-muted">
+                            <div class="flex justify-between">
+                                <span>HEADQUARTERS:</span>
+                                <span class="text-brand-light font-bold">617 Crenshaw, Pasadena, TX 77504</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>DISPATCH RADIUS:</span>
+                                <span class="text-brand-light">100 Miles (Greater Houston & SE TX)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>AVERAGE EMERGENCY DISPATCH:</span>
+                                <span class="text-brand-accent font-bold">&lt; 2 HOURS</span>
+                            </div>
+                        </div>
+
+                        <div class="border border-white/10 bg-brand-dark p-6 text-center space-y-3">
+                            <i class="fa-solid fa-truck-fast text-3xl text-brand-accent"></i>
+                            <h4 class="font-display text-xl text-brand-light uppercase">24/7 EMERGENCY RIG LINE</h4>
+                            <a href="tel:7139551025" class="inline-block text-2xl font-mono font-bold text-brand-accent hover:underline">713-955-1025</a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 07 CONTACT SECTION & DIRECT INQUIRY -->
+    <section id="contact" class="py-24 border-b border-white/10 relative">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="font-mono text-xs text-brand-accent uppercase tracking-widest block mb-2">06 / CONTACT</span>
+                        <h2 class="font-display font-light text-4xl sm:text-6xl tracking-tight uppercase text-brand-light" data-i18n="contact_title">
+                            START A <br/>
+                            <span class="text-brand-accent">PROJECT</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-brand-muted text-base leading-relaxed font-sans" data-i18n="contact_subtitle">
+                        Direct communication with our engineering and dispatch team in Pasadena.
+                    </p>
+
+                    <div class="space-y-6 font-mono text-xs">
+                        
+                        <div class="flex items-start gap-4 border-t border-white/10 pt-4">
+                            <span class="text-brand-accent font-bold">ADDRESS:</span>
+                            <span class="text-brand-light">617 Crenshaw, Pasadena, TX 77504</span>
+                        </div>
+
+                        <div class="flex items-start gap-4 border-t border-white/10 pt-4">
+                            <span class="text-brand-accent font-bold">PHONE:</span>
+                            <a href="tel:7139551025" class="text-brand-light hover:text-brand-accent font-bold">+1 713-955-1025</a>
+                        </div>
+
+                        <div class="flex items-start gap-4 border-t border-white/10 pt-4">
+                            <span class="text-brand-accent font-bold">EMAIL:</span>
+                            <a href="mailto:info@eagledyn.co" class="text-brand-light hover:text-brand-accent">info@eagledyn.co</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Direct Form -->
+                <div class="lg:col-span-7">
+                    <div class="border border-white/10 bg-brand-surface p-8">
+                        <h3 class="font-display text-2xl uppercase text-brand-light mb-6" data-i18n="form_title">SEND DIRECT INQUIRY</h3>
+                        
+                        <form onsubmit="handleFormSubmit(event)" class="space-y-6 font-mono text-xs">
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-brand-muted mb-2 uppercase">YOUR NAME *</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-brand-muted mb-2 uppercase">COMPANY NAME</label>
+                                    <input type="text" placeholder="Industrial Plant Corp" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-brand-muted mb-2 uppercase">PHONE NUMBER *</label>
+                                    <input type="tel" required placeholder="(713) 000-0000" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-brand-muted mb-2 uppercase">EMAIL ADDRESS *</label>
+                                    <input type="email" required placeholder="john@company.com" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-brand-muted mb-2 uppercase">PROJECT SPECIFICATIONS / SCOPE</label>
+                                <textarea rows="4" placeholder="Detail scope, material grade, dimensions, or drawing specs..." class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-4 uppercase tracking-widest font-bold transition-all">
+                                SUBMIT SPECIFICATIONS
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 bg-brand-dark text-brand-muted font-mono text-xs">
+        <div class="max-w-[1800px] mx-auto px-4 sm:px-8 space-y-12">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-12">
+                <div class="flex items-center gap-4">
+                    <div class="w-8 h-8 border border-brand-accent flex items-center justify-center text-brand-accent">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-display text-2xl text-brand-light uppercase">EAGLE <span class="text-brand-accent">DYNAMICS</span></span>
+                </div>
+
+                <div class="flex items-center space-x-6 text-brand-muted">
+                    <span>617 CRENSHAW, PASADENA, TX 77504</span>
+                    <span>•</span>
+                    <a href="tel:7139551025" class="text-brand-light hover:text-brand-accent font-bold">713-955-1025</a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center text-[11px] text-brand-steel gap-4">
+                <p>&copy; 2026 EAGLE DYNAMICS LLC. ALL RIGHTS RESERVED.</p>
+                <p>ARCHITECTURAL & HEAVY INDUSTRIAL FABRICATION • GREATER HOUSTON, TX</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- MODAL: REQUEST A QUOTE -->
+    <div id="quoteModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-brand-dark/95 backdrop-blur-md">
+        <div class="border border-brand-accent bg-brand-surface max-w-2xl w-full p-8 relative max-h-[90vh] overflow-y-auto font-mono text-xs">
+            
+            <button onclick="closeQuoteModal()" class="absolute top-4 right-4 text-brand-muted hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="space-y-2 mb-6 border-b border-white/10 pb-4">
+                <span class="text-brand-accent uppercase font-bold">PROJECT SPECIFICATION FORM</span>
+                <h3 class="font-display text-3xl uppercase text-brand-light">REQUEST A QUOTE</h3>
+            </div>
+
+            <form onsubmit="handleQuoteModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-brand-muted mb-1 uppercase">SERVICE TYPE</label>
+                    <select class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                        <option>High-Pressure Pipe Welding (ASME Code)</option>
+                        <option>Metal Fabrication (CNC Plasma / Shearing)</option>
+                        <option>Structural Steel Framing (AWS D1.1)</option>
+                        <option>24/7 Mobile Rig Field Repair</option>
+                        <option>Plant Shutdown / Turnaround Maintenance</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-brand-muted mb-1 uppercase">NAME *</label>
+                        <input type="text" required placeholder="Full Name" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-brand-muted mb-1 uppercase">PHONE *</label>
+                        <input type="tel" required placeholder="(713) 955-1025" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-brand-muted mb-1 uppercase">EMAIL ADDRESS *</label>
+                    <input type="email" required placeholder="name@company.com" class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-brand-muted mb-1 uppercase">MATERIAL & SPECIFICATIONS</label>
+                    <textarea rows="3" placeholder="Carbon steel grade, stainless 304/316, wall thickness, dimensions..." class="w-full bg-brand-dark border border-white/10 px-4 py-3 text-brand-light focus:border-brand-accent focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-4 uppercase tracking-widest font-bold transition-all text-sm">
+                    SUBMIT FOR ENGINEERING REVIEW
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & BILINGUAL DICTIONARY -->
+    <script>
+        
+        // --- BILINGUAL DICTIONARY SYSTEM ---
+        const translations = {
+            en: {
+                nav_about: "01. About",
+                nav_capabilities: "02. Capabilities",
+                nav_projects: "03. Showcase",
+                nav_area: "04. Service Area",
+                nav_contact: "05. Contact",
+                nav_quote_cta: "INQUIRE",
+                hero_meta_loc: "GREATER HOUSTON / PASADENA, TX",
+                hero_kicker: "[ INDUSTRIAL & MANUFACTURING FABRICATION ]",
+                hero_desc: "Elevating Greater Houston and Southeast Texas with custom welding and fabrication solutions, engineered by a dedicated team with decades of Gulf Coast industrial experience.",
+                hero_cta_quote: "REQUEST A QUOTE",
+                hero_stat_1_sub: "FIELD EXPERIENCE",
+                hero_stat_2_sub: "STANDARDS",
+                hero_stat_3_sub: "MOBILE FIELD RIGS",
+                hero_stat_4_sub: "QUALITY ASSURANCE",
+                intro_subtitle: "OUR PHILOSOPHY",
+                intro_headline: "BUILT FOR THE WORK THAT MATTERS.",
+                intro_p1: "Eagle Dynamics is a Pasadena-based industrial welding and metal fabrication contractor serving Greater Houston and Southeast Texas. We specialize in code piping, structural heavy steel framing, custom equipment skids, and emergency field turnaround maintenance.",
+                intro_p2: "Our team pairs architectural precision with raw industrial capacity. Every project—from intricate shop assemblies to complex refinery pipe installations—is executed with rigorous AWS and ASME standard compliance and total quality control.",
+                intro_spec_1_t: "NON-DESTRUCTIVE TESTING",
+                intro_spec_1_d: "X-ray & NDT inspection-ready welds engineered for extreme operating pressure.",
+                intro_spec_2_t: "TURNOVER INTEGRITY",
+                intro_spec_2_d: "Complete documentation, material test reports (MTRs), and code traceability.",
+                intro_spec_3_t: "BILINGUAL OPERATIONS",
+                intro_spec_3_d: "Direct communication in English & Spanish across site managers and field crews.",
+                cap_title: "CORE CAPABILITIES",
+                cap_subtitle: "Select a capability below to explore technical specifications, materials handled, and application scopes.",
+                cap_1_title: "CUSTOM WELDING",
+                cap_1_desc: "GTAW (TIG), GMAW (MIG), SMAW (Stick), and FCAW (Flux-Cored) code welding for carbon, stainless, aluminum, & chromoly alloys.",
+                cap_2_title: "METAL FABRICATION",
+                cap_2_desc: "Full-service precision plate shearing, CNC plasma cutting, tube bending, press brake forming, and custom sheet metal assemblies.",
+                cap_3_title: "STRUCTURAL FABRICATION",
+                cap_3_desc: "Heavy steel structural framing, modular equipment skids, catwalks, stair towers, handrails, and industrial platform structures.",
+                cap_4_title: "INDUSTRIAL SOLUTIONS",
+                cap_4_desc: "Turnkey plant turnaround support, hopper repairs, storage tank repairs, ductwork modification, and machinery retrofits.",
+                cap_5_title: "MANUFACTURING SUPPORT",
+                cap_5_desc: "Batch production components, prototype metal fabrication, production jig fixtures, and custom OEM manufacturing runs.",
+                cap_6_title: "MOBILE FIELD SERVICES",
+                cap_6_desc: "Fully-equipped self-contained mobile welding rig fleet dispatched 24/7 for emergency field repairs across Southeast Texas.",
+                proj_title: "FEATURED PROJECTS",
+                why_badge: "MISSION CRITICAL EXECUTION",
+                why_quote: "\"Precision engineering for high-stress industrial applications.\"",
+                why_title: "STANDARDS OF EXCELLENCE",
+                why_desc: "When heavy industrial components are subjected to continuous wear, severe vibration, or elevated thermal cycles, compromised work is not an option. We deliver code-compliant craftsmanship with transparent documentation.",
+                pillar_1_t: "CODE QUALITY",
+                pillar_1_d: "NDT X-ray inspection ready welds with mill test report (MTR) material certification.",
+                pillar_2_t: "MICRON FITMENT",
+                pillar_2_d: "Laser alignment and tight CAD tolerances to ensure direct field installation.",
+                pillar_3_t: "TURNOVER SPEED",
+                pillar_3_d: "Strict schedule adherence designed to minimize expensive plant turnaround downtime.",
+                pillar_4_t: "SAFETY RECORD",
+                pillar_4_d: "Rigorous OSHA compliance with zero-incident field record across Gulf Coast sites.",
+                area_title: "PASADENA HQ & GULF COAST REGION",
+                area_desc: "Our facility located at 617 Crenshaw in Pasadena, TX positions us directly adjacent to the Port of Houston, Houston Ship Channel, and Deer Park refining complexes.",
+                dispatch_title: "MOBILE RIG DISPATCH STATUS",
+                contact_title: "START A PROJECT",
+                contact_subtitle: "Direct communication with our engineering and dispatch team in Pasadena.",
+                form_title: "SEND DIRECT INQUIRY"
+            },
+            es: {
+                nav_about: "01. Nosotros",
+                nav_capabilities: "02. Capacidades",
+                nav_projects: "03. Proyectos",
+                nav_area: "04. Cobertura",
+                nav_contact: "05. Contacto",
+                nav_quote_cta: "CONSULTAR",
+                hero_meta_loc: "HOUSTON / PASADENA, TEXAS",
+                hero_kicker: "[ FABRICACIÓN INDUSTRIAL Y MANUFACTURA ]",
+                hero_desc: "Elevando la industria de Houston y el sureste de Texas con soluciones de soldadura y fabricación personalizada respaldadas por décadas de experiencia.",
+                hero_cta_quote: "SOLICITAR COTIZACIÓN",
+                hero_stat_1_sub: "EXPERIENCIA",
+                hero_stat_2_sub: "ESTÁNDARES",
+                hero_stat_3_sub: "EQUIPOS MÓVILES",
+                hero_stat_4_sub: "CALIDAD GARANTIZADA",
+                intro_subtitle: "NUESTRA FILOSOFÍA",
+                intro_headline: "CONSTRUIDO PARA EL TRABAJO QUE IMPORTA.",
+                intro_p1: "Eagle Dynamics es un contratista de soldadura industrial y fabricación metálica con sede en Pasadena, Texas, que presta servicios al área metropolitana de Houston.",
+                intro_p2: "Nuestro equipo combina la precisión arquitectónica con la capacidad industrial. Cada proyecto cumple rigurosamente con los estándares AWS y ASME.",
+                intro_spec_1_t: "PRUEBAS NO DESTRUCTIVAS",
+                intro_spec_1_d: "Soldaduras listas para inspección por rayos X (NDT) diseñadas para alta presión.",
+                intro_spec_2_t: "INTEGRIDAD DEENTREGA",
+                intro_spec_2_d: "Documentación completa, reportes de pruebas de material (MTR) y trazabilidad.",
+                intro_spec_3_t: "OPERACIÓN BILINGÜE",
+                intro_spec_3_d: "Comunicación directa en inglés y español con nuestros ingenieros y supervisores.",
+                cap_title: "CAPACIDADES PRINCIPALES",
+                cap_subtitle: "Seleccione una capacidad a continuación para ver especificaciones técnicas y alcances.",
+                cap_1_title: "SOLDADURA ESPECIALIZADA",
+                cap_1_desc: "Soldadura GTAW (TIG), GMAW (MIG), SMAW y FCAW para acero al carbón, inoxidable y aluminio.",
+                cap_2_title: "FABRICACIÓN METÁLICA",
+                cap_2_desc: "Corte de placa de precisión por plasma CNC, cizallado, doblado y ensambles personalizados.",
+                cap_3_title: "FABRICACIÓN ESTRUCTURAL",
+                cap_3_desc: "Estructuras de acero pesado, skids de equipos, pasarelas y torres de escaleras.",
+                cap_4_title: "SOLUCIONES INDUSTRIALES",
+                cap_4_desc: "Mantenimiento de plantas, reparación de tolvas, tanques de almacenamiento y conductos.",
+                cap_5_title: "SOPORTE DE MANUFACTURA",
+                cap_5_desc: "Producción por lotes de componentes, prototipos de metal y plantillas de fabricación OEM.",
+                cap_6_title: "SERVICIOS MÓVILES EN CAMPO",
+                cap_6_desc: "Flota de unidades móviles totalmente equipadas despachadas 24/7 en el sureste de Texas.",
+                proj_title: "PROYECTOS DESTACADOS",
+                why_badge: "EJECUCIÓN CRÍTICA",
+                why_quote: "\"Ingeniería de precisión para aplicaciones industriales de alto esfuerzo.\"",
+                why_title: "ESTÁNDARES DE EXCELENCIA",
+                why_desc: "Cuando los componentes industriales están sometidos a desgaste continuo y alta presión, el trabajo comprometido no es una opción.",
+                pillar_1_t: "CALIDAD DE CÓDIGO",
+                pillar_1_d: "Soldaduras probadas por inspección de rayos X con certificación de materiales MTR.",
+                pillar_2_t: "AJUSTE MILIMÉTRICO",
+                pillar_2_d: "Alineación láser y tolerancias ajustadas para instalación directa en sitio.",
+                pillar_3_t: "ENTREGA A TIEMPO",
+                pillar_3_d: "Cumplimiento estricto para minimizar los costosos paros de planta.",
+                pillar_4_t: "SEGURIDAD INTEGRAL",
+                pillar_4_d: "Cumplimiento riguroso de normas OSHA con récord cero incidentes en sitio.",
+                area_title: "SEDE EN PASADENA Y EL GOLFO",
+                area_desc: "Ubicados en 617 Crenshaw, Pasadena, TX, estamos cerca del Puerto de Houston y el Canal de Navegación.",
+                dispatch_title: "ESTADO DE DESPACHO MÓVIL",
+                contact_title: "INICIAR UN PROYECTO",
+                contact_subtitle: "Comunicación directa con nuestro equipo de ingeniería y despacho en Pasadena.",
+                form_title: "ENVIAR CONSULTA DIRECTA"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+            
+            const label = document.getElementById('langLabel');
+            if(label) label.innerText = lang === 'en' ? 'EN / ES' : 'ES / EN';
+            
+            const mobLabel = document.getElementById('mobileLangLabel');
+            if(mobLabel) mobLabel.innerText = lang.toUpperCase();
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'en' ? 'es' : 'en');
+        }
+
+        // --- MOBILE MENU ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- CAPABILITIES COLLAPSIBLE ACCORDION ---
+        function toggleCapDetail(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                if(icon) icon.className = "fa-solid fa-minus transition-transform duration-300";
+            } else {
+                el.classList.add('hidden');
+                if(icon) icon.className = "fa-solid fa-plus transition-transform duration-300";
+            }
+        }
+
+        // --- GALLERY FILTER ---
+        function filterGallery(category) {
+            const btns = document.querySelectorAll('.proj-filter');
+            btns.forEach(b => {
+                b.classList.remove('active', 'bg-brand-accent', 'text-white', 'border-brand-accent');
+                b.classList.add('border-white/10', 'text-brand-muted');
+            });
+
+            event.target.classList.add('active', 'bg-brand-accent', 'text-white', 'border-brand-accent');
+            event.target.classList.remove('border-white/10', 'text-brand-muted');
+
+            const items = document.querySelectorAll('.proj-item');
+            items.forEach(item => {
+                if(category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- MODAL CONTROLLER ---
+        function openQuoteModal() {
+            document.getElementById('quoteModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleQuoteModalSubmit(e) {
+            e.preventDefault();
+            alert("Specification submitted. An Eagle Dynamics engineer will contact you shortly.");
+            closeQuoteModal();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("Thank you. Your direct inquiry has been routed to our Pasadena dispatch team.");
+            e.target.reset();
+        }
+
+        // --- LIVE CANVAS ARC SPARK BACKGROUND ---
+        window.onload = function() {
+            const canvas = document.getElementById('sparkCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = [];
+
+            class SparkParticle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = canvas.width * 0.75 + (Math.random() - 0.5) * 80;
+                    this.y = canvas.height * 0.40 + (Math.random() - 0.5) * 80;
+                    this.vx = (Math.random() - 0.5) * 6;
+                    this.vy = (Math.random() - 0.7) * 8;
+                    this.gravity = 0.18;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.02 + 0.01;
+                    this.size = Math.random() * 2 + 1;
+                    this.color = Math.random() > 0.4 ? '#FF5500' : '#FFFFFF';
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += this.gravity;
+                    this.alpha -= this.decay;
+
+                    if (this.alpha <= 0) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            for(let i = 0; i < 40; i++) {
+                particles.push(new SparkParticle());
+            }
+
+            function renderSparks() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Ambient Welding Arc Flare Effect
+                if (Math.random() > 0.2) {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(255, 85, 0, 0.02)';
+                    ctx.beginPath();
+                    ctx.arc(canvas.width * 0.75, canvas.height * 0.40, 140 + Math.random() * 30, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                requestAnimationFrame(renderSparks);
+            }
+
+            renderSparks();
+        }
+    </script>
+</body>
+</html>
